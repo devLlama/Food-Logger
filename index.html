@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Logger</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        form { margin-bottom: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { padding: 8px; border: 1px solid #ccc; text-align: left; }
+        th { background-color: #f4f4f4; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>Food Logger</h1>
+
+    {% if error %}
+    <p class="error">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <label>Food name or barcode: <input type="text" name="query" required></label>
+        <label>Grams: <input type="number" name="grams" value="100"></label>
+        <button type="submit">Log Food</button>
+    </form>
+
+    <h2>Food Log</h2>
+    <table>
+        <tr>
+            <th>UTC Time</th>
+            <th>Query</th>
+            <th>Product Name</th>
+            <th>Grams</th>
+            <th>Kcal</th>
+            <th>Protein (g)</th>
+            <th>Carbs (g)</th>
+            <th>Fat (g)</th>
+        </tr>
+        {% for row in log %}
+        <tr>
+            <td>{{ row.utc_iso }}</td>
+            <td>{{ row.query }}</td>
+            <td>{{ row.product_name }}</td>
+            <td>{{ row.grams }}</td>
+            <td>{{ row.kcal }}</td>
+            <td>{{ row.protein_g }}</td>
+            <td>{{ row.carbs_g }}</td>
+            <td>{{ row.fat_g }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
